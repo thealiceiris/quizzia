@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quizzia/core/sizing/sizes.dart';
 import 'package:quizzia/core/theme/appcolors.dart';
 
-
-class DefaultGenericButton extends StatelessWidget {
+class GenericButton extends StatelessWidget {
   final String label;
   final Color? color;
   final bool isActive;
@@ -14,7 +13,9 @@ class DefaultGenericButton extends StatelessWidget {
   final void Function()? onTap;
   final bool hasBorder;
   final Color? borderColor;
-  const DefaultGenericButton({
+  final FontWeight? fontWeight;
+
+  const GenericButton({
     super.key,
     this.width,
     this.color,
@@ -26,6 +27,7 @@ class DefaultGenericButton extends StatelessWidget {
     required this.isActive,
     this.hasBorder = false,
     this.borderColor,
+    this.fontWeight,
   });
 
   @override
@@ -38,26 +40,19 @@ class DefaultGenericButton extends StatelessWidget {
         width: width ?? double.infinity,
         decoration: BoxDecoration(
           color: isActive ? color ?? quizziaOrange : quizziaInactive,
-          borderRadius: BorderRadius.circular(
-            Sizes.height(context, borderRadius ?? 0.0006),
-          ),
+          borderRadius: BorderRadius.circular(borderRadius ?? 8),
           border: hasBorder
               ? Border.all(color: borderColor ?? quizziaInactive)
               : null,
         ),
         child: Center(
-          child: Text(label, 
-          style: width != null
-          ? Theme.of(context).textTheme.displaySmall!.copyWith(
-            color: textColor ??quizziaWhite,
-            fontSize: height != null ? 14:16,
-            fontWeight: FontWeight.w500
-          )
-          :Theme.of(context).textTheme.displayMedium!.copyWith(
-            color: textColor ?? quizziaWhite,
-            fontWeight: FontWeight.w500
-          )
-          ) 
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.displaySmall!.copyWith(
+              color: textColor ?? quizziaWhite,
+              fontWeight: fontWeight ?? FontWeight.w500,
+            ),
+          ),
         ),
       ),
     );
