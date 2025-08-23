@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quizzia/core/sizing/sizes.dart';
 import 'package:quizzia/core/theme/appcolors.dart';
+import 'package:quizzia/core/theme/apptheme.dart';
 
 class GenericButton extends StatelessWidget {
   final String label;
@@ -32,23 +33,41 @@ class GenericButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    VoidCallback? buttonOnTap;
+    if (isActive) {
+      buttonOnTap = onTap;
+    } else {
+      buttonOnTap = null;
+    }
+
+    Color backgroundColor;
+    if (isActive) {
+      backgroundColor = color ?? quizziaOrange;
+    } else {
+      backgroundColor = quizziaInactive;
+    }
+
+    Border? containerBorder;
+    if (hasBorder) {
+      containerBorder = Border.all(color: borderColor ?? quizziaInactive);
+    } else {
+      containerBorder = null;
+    }
+
     return GestureDetector(
-      // ! button functionality
-      onTap: isActive ? onTap : null,
+      onTap: buttonOnTap,
       child: Container(
         height: height ?? Sizes.height(context, 0.06),
         width: width ?? double.infinity,
         decoration: BoxDecoration(
-          color: isActive ? color ?? quizziaOrange : quizziaInactive,
+          color: backgroundColor,
           borderRadius: BorderRadius.circular(borderRadius ?? 8),
-          border: hasBorder
-              ? Border.all(color: borderColor ?? quizziaInactive)
-              : null,
+          border: containerBorder,
         ),
         child: Center(
           child: Text(
             label,
-            style: Theme.of(context).textTheme.displaySmall!.copyWith(
+            style: AppTheme.lightTheme.textTheme.bodySmall!.copyWith(
               color: textColor ?? quizziaWhite,
               fontWeight: fontWeight ?? FontWeight.w500,
             ),

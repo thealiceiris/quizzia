@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:quizzia/core/theme/apptheme.dart';
+import 'package:quizzia/src/screens/about_me.dart';
+import 'package:quizzia/src/screens/home.dart';
 import 'package:quizzia/src/screens/onboarding_screen.dart';
+import 'package:quizzia/src/screens/splash_screen.dart';
 // import 'package:quizzia/src/screens/splash_screen.dart';
 
 
@@ -16,9 +19,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      home: const OnboardingScreen(),
-      theme: appTheme,
+      title: 'Quizzia',
+      home:  HomeScreen(),
+      theme: AppTheme.lightTheme,
     );
   }
 }

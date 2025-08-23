@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quizzia/core/sizing/sizes.dart';
 import 'package:quizzia/core/theme/appcolors.dart';
+import 'package:quizzia/core/theme/apptheme.dart';
 
 class GenericAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String label;
@@ -24,7 +25,9 @@ class GenericAppbar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+     TextTheme appTextTheme = AppTheme.lightTheme.textTheme; 
     return AppBar(
+      automaticallyImplyLeading: false,
       backgroundColor: backgroundColor ?? Colors.transparent,
       elevation: 0,
       titleSpacing: 0.5,
@@ -34,34 +37,37 @@ class GenericAppbar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: onBackPressed ?? () => Navigator.pop(context),
             )
           : null,
-      title: Row(
-        children: [
-          if (image != null) ...[
-            CircleAvatar(
-              radius: 15,
-              backgroundColor: quizziaInactive,
-              child: ClipOval(
-                child: Image.asset(
-                  image!,
-                  width: Sizes.width(context, 0.40),
-                  height: Sizes.height(context, 0.40),
-                  fit: BoxFit.cover,
+      title: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          children: [
+            if (image != null) ...[
+              CircleAvatar(
+                radius: 15,
+                backgroundColor: quizziaInactive,
+                child: ClipOval(
+                  child: Image.asset(
+                    image!,
+                    width: Sizes.width(context, 0.40),
+                    height: Sizes.height(context, 0.40),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
-            ),
-            SizedBox(width: Sizes.width(context, 0.012)),
-          ],
-          Expanded(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: textColor ?? quizziaBlack,
-                fontWeight: FontWeight.w600,
+              SizedBox(width: Sizes.width(context, 0.012)),
+            ],
+            Expanded(
+              child: Text(
+                label,
+                style: appTextTheme.bodyMedium?.copyWith(
+                  color: textColor ?? quizziaBlack,
+                  fontWeight: FontWeight.w600,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
-              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       actions: actions,
       centerTitle: false,

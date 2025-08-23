@@ -3,41 +3,84 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:quizzia/core/theme/appcolors.dart';
 
-final ThemeData appTheme = ThemeData(
-  primaryColor: quizziaOrange,
-  scaffoldBackgroundColor: quizziaWhite,
-  appBarTheme: appBarTheme,
-  useMaterial3: true,
-  splashColor: Colors.transparent,
-  highlightColor: Colors.transparent,
-  fontFamily: GoogleFonts.raleway().fontFamily,
-  inputDecorationTheme: inputDecorationTheme,
-  textTheme: GoogleFonts.ralewayTextTheme(
-    const TextTheme(
-      displaySmall: TextStyle(fontSize: 15),
-      displayMedium: TextStyle(fontSize: 16),
-      displayLarge: TextStyle(fontSize: 17),
-      headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-      headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-      headlineLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+class AppTheme {
+  static ThemeData lightTheme = ThemeData(
+    useMaterial3: true,
+    primaryColor: quizziaOrange,
+    scaffoldBackgroundColor: quizziaWhite,
+    splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+
+    fontFamily: GoogleFonts.raleway().fontFamily,
+
+    textTheme: GoogleFonts.ralewayTextTheme(
+      const TextTheme(
+        headlineLarge: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.w400,
+          color: quizziaBlack,
+        ),
+        headlineMedium: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.bold,
+          color: quizziaBlack,
+        ),
+        headlineSmall: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: quizziaBlack,
+        ),
+
+        bodyMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+          color: quizziaBlack,
+        ),
+        bodySmall: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: quizziaBlack,
+        ),
+
+        displayLarge: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+          color: quizziaBlack,
+        ),
+        displayMedium: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: quizziaBlack,
+        ),
+        displaySmall: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w400,
+          color: quizziaBlack,
+        ),
+
+        labelLarge: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: quizziaWhite,
+        ),
+      ),
     ),
-  ),
-);
 
-// * INPUT DECORATION THEME
-final InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
-  errorStyle: GoogleFonts.raleway(fontSize: 15, color: quizziaErrorRed),
-  hintStyle: GoogleFonts.raleway(fontSize: 14, color: const Color(0xFF69696B)),
-);
+    //* AppBar theme
+    appBarTheme: AppBarTheme(
+      backgroundColor: quizziaWhite,
+      elevation: 0,
+      centerTitle: false,
+      titleTextStyle: GoogleFonts.raleway(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: quizziaBlack,
+      ),
+    ),
 
-//* APPBAR THEME
-final AppBarTheme appBarTheme = AppBarTheme(
-  backgroundColor: quizziaWhite,
-  centerTitle: false,
-  elevation: 0,
-  titleTextStyle: GoogleFonts.raleway(
-    fontSize: 18,
-    fontWeight: FontWeight.w600,
-    color: Colors.black,
-  ),
-);
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: GoogleFonts.raleway(fontSize: 14, color: quizziaGrey),
+      errorStyle: GoogleFonts.raleway(fontSize: 15, color: quizziaErrorRed),
+    ),
+  );
+}

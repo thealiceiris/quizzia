@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart'; // <-- needed for SvgPicture
 import 'package:quizzia/core/sizing/sizes.dart';
 import 'package:quizzia/core/spacing/spacing.dart';
-
+import 'package:quizzia/core/theme/appcolors.dart';
 
 class GenericCategoryCard extends StatelessWidget {
-  final String label, color, image;
+  final String? label, image, svg;
+  final Color? color;
   final double? width, height;
   final void Function()? onTap;
 
   const GenericCategoryCard({
     super.key,
     required this.label,
-    required this.image,
-    required this.color,
+    this.image,
+    this.svg,
+    this.color,
     this.width,
     this.height,
     this.onTap,
@@ -27,20 +30,32 @@ class GenericCategoryCard extends StatelessWidget {
           horizontal: Sizes.width(context, 0.016),
           vertical: Sizes.height(context, 0.016),
         ),
+        width: width ?? Sizes.width(context, 0.174),
+        height: height,
         decoration: BoxDecoration(
+          color: color ?? quizziaOrange,
           borderRadius: BorderRadius.circular(Sizes.height(context, 0.012)),
         ),
-        width: Sizes.width(context, 0.174),
-        child: Stack(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(image),
-                Space.height(context, 0.010),
-                Column(crossAxisAlignment: CrossAxisAlignment.center),
-              ],
+            if (image != null)
+              Image.asset(image!, fit: BoxFit.contain)
+            else if (svg != null)
+              SvgPicture.asset(svg!, fit: BoxFit.contain)
+            else
+              const Icon(Icons.category, color: Colors.white, size: 40), 
+
+            Space.height(context, 0.010),
+
+            Text(
+              label ?? '',
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+                color: quizziaBlack,
+              ),
+              textAlign: TextAlign.center,
             ),
           ],
         ),

@@ -3,19 +3,23 @@ import 'package:quizzia/core/theme/appcolors.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController controller;
-  final String label;
-  final String hint;
+  final String? label;
+  final String? hint;
   final String? Function(String?)? validator;
   final int maxLines;
   final bool alignLabelWithHint;
+  final Icon? icon;
+  final Color? color;
 
   const CustomTextFormField({
     super.key,
     required this.controller,
-    required this.label,
-    required this.hint,
+    this.label,
+    this.hint,
     this.validator,
-    this.maxLines = 1,  this.alignLabelWithHint =false,
+    this.maxLines = 1,
+    this.alignLabelWithHint = false,
+    this.icon, this.color,
   });
 
   @override
@@ -34,8 +38,8 @@ class CustomTextFormField extends StatelessWidget {
   }
 
   InputDecoration customInputDecoration({
-    required String label,
-    required String hint,
+    String? label,
+    String? hint,
     required int maxLines,
     required bool alignLabelWithHint,
   }) {
