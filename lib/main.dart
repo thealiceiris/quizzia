@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:quizzia/core/theme/apptheme.dart';
-import 'package:quizzia/src/screens/about_me.dart';
+import 'package:quizzia/quiz_dialog_impl_outline/quizsettings_provider.dart';
 import 'package:quizzia/src/screens/home.dart';
-import 'package:quizzia/src/screens/onboarding_screen.dart';
-import 'package:quizzia/src/screens/splash_screen.dart';
+import 'package:provider/provider.dart';
 // import 'package:quizzia/src/screens/splash_screen.dart';
 
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => QuizSettings(),
+      child: const MyApp(),
+    
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -25,3 +29,6 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+
+
